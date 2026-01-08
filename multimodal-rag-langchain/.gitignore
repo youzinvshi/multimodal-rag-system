@@ -1,0 +1,22 @@
+# Virtual Environment
+rag0107/
+.venv/
+venv/
+env/
+
+# Data and Output
+data/
+output/
+models/
+
+# System
+__pycache__/
+*.pyc
+.DS_Store
+
+# IDE
+.vscode/
+.idea/
+
+# Streamlit
+.streamlit/
