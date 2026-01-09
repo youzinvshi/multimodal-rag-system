@@ -3,11 +3,13 @@ rag0107/
 .venv/
 venv/
 env/
+minio
 
 # Data and Output
 data/
 output/
 models/
+flickr30k_index/
 
 # System
 __pycache__/

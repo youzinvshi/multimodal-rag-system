@@ -7,7 +7,7 @@ import platform
 
 # 配置
 PROJECT_ROOT = os.path.dirname(os.path.abspath(__file__))
-DATA_DIR = os.path.join(PROJECT_ROOT, "data")
+DATA_DIR = os.path.join(PROJECT_ROOT, "data/flickr30k_images")
 IMAGES_DIR = os.path.join(DATA_DIR, "flickr30k_images")
 METADATA_FILE = os.path.join(DATA_DIR, "results.csv")
 MINIO_PATH = os.path.join(PROJECT_ROOT, "minio")

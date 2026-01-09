@@ -1,4 +1,5 @@
 from app.interactive import MultimodalRAGInteractive
+from app.config import MINIO_PORT
 import argparse
 
 def main():
@@ -14,7 +15,7 @@ def main():
         rag_interactive.cli_interactive()
     elif args.mode == "web":
         print("启动Web交互系统...")
-        print("请在浏览器中访问：http://localhost:8501")
+        print(f"请在浏览器中访问：http://localhost:{MINIO_PORT}")
         # Streamlit needs to be run with `streamlit run query.py -- --mode web` or handled inside
         # But here we just call the function. Streamlit usually takes over the script execution.
         # The user provided code just calls rag_interactive.web_interactive().

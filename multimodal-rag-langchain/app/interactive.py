@@ -20,7 +20,7 @@ class MultimodalRAGInteractive:
         print("输入 'exit' 退出系统\n")
         
         while True:
-            user_input = input("请输入查询：").strip()
+            user_input = input("请输入查询(exit退出)：").strip()
             if user_input.lower() == "exit":
                 print("退出系统，再见！")
                 break

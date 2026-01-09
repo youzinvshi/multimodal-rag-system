@@ -23,7 +23,7 @@ class LocalCLIPEmbeddings(Embeddings):
             self.model = CLIPModel.from_pretrained(self.model_path, low_cpu_mem_usage=False)
             
         self.model = self.model.to(self.device)
-        self.processor = CLIPProcessor.from_pretrained(self.model_path)
+        self.processor = CLIPProcessor.from_pretrained(self.model_path, use_fast=True)
         
         # super().__init__(model_name=self.model_path)  # 继承LangChain ClipEmbeddings
 
