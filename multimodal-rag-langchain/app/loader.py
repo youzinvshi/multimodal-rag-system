@@ -2,7 +2,7 @@ import pandas as pd
 from langchain_core.documents import Document
 from langchain_community.document_loaders.base import BaseLoader
 import os
-from .config import IMAGE_FOLDER, METADATA_FILE, MINIO_BUCKET, MAX_DOCS_LIMIT
+from .config import IMAGE_FOLDER, METADATA_FILE, MAX_DOCS_LIMIT
 
 class Flickr30kLoader(BaseLoader):
     """自定义LangChain加载器，加载Flickr30k图文数据"""
@@ -47,7 +47,6 @@ class Flickr30kLoader(BaseLoader):
                     "doc_id": idx,
                     "image_name": image_name,
                     "image_path": image_path,
-                    "minio_path": f"{MINIO_BUCKET}/{image_name}"
                 }
             )
             documents.append(doc)

@@ -3,14 +3,6 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-# MinIO配置
-MINIO_PORT = 9700
-MINIO_ENDPOINT = os.getenv("MINIO_ENDPOINT", f"localhost:{MINIO_PORT}") # 端口修正为用户实际使用的 9001
-MINIO_ACCESS_KEY = os.getenv("MINIO_ACCESS_KEY", "minioadmin")
-MINIO_SECRET_KEY = os.getenv("MINIO_SECRET_KEY", "minioadmin")
-# MINIO_BUCKET = os.getenv("MINIO_BUCKET", "multimodal-rag")
-MINIO_BUCKET = "flickr30k_images" # 零拷贝模式：直接使用数据文件夹名作为 Bucket
-
 # 数据路径配置
 DATA_PATH = "data/flickr30k_images"
 IMAGE_FOLDER = os.path.join(DATA_PATH, "flickr30k_images")

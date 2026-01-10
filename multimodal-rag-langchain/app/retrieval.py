@@ -57,7 +57,7 @@ class MultimodalRetriever(BaseRetriever):
         # 构建过滤SQL
         placeholders = ','.join('?' for _ in candidate_image_names)
         query_sql = f"""
-        SELECT image_name, minio_path, text_content, image_path
+        SELECT image_name, text_content, image_path
         FROM multimodal_metadata
         WHERE image_name IN ({placeholders}) AND {filter_key} LIKE ?
         """
@@ -69,13 +69,12 @@ class MultimodalRetriever(BaseRetriever):
 
         # 4. 结合相似度分数，返回Top-K结果
         result_list = []
-        for image_name, minio_path, text_content, image_path in filtered_results:
+        for image_name, text_content, image_path in filtered_results:
             # 查找该图片的相似度分数
             for idx, name in enumerate(candidate_image_names):
                 if name == image_name:
                     result_list.append({
                         "image_name": image_name,
-                        "minio_path": minio_path,
                         "image_path": image_path,
                         "text_content": text_content,
                         "similarity": round(1 - candidate_scores[idx], 4)  # 转换为相似度（0-1）
